@@ -1,0 +1,5 @@
+import SplaySplit.PerturbedPublic
+
+#check TraversalReview.perturbed_splay_split
+#print TraversalReview.PerturbedSplitBound
+#print axioms TraversalReview.perturbed_splay_split

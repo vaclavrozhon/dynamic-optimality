@@ -136,6 +136,8 @@ The robust rectangle counter is the existing `ChaCha.Paper20261030.Rectangles.ro
 
 The [restricted-sequence package](restricted-sequences/README.md) exports six linear bounds for ordinary Splay and geometric Greedy on prescribed initial trees. The [entry point](restricted-sequences/Proofs/RestrictedSequences.lean) lists their exact declarations. These theorems use the original indexed deque operations, the geometric row definition, and the two surviving split components. The estimates charge absolute cost as a function of the input size. This package pins the Lean 4.35.0 dependencies of the imported Splay definitions. Use `make audit-restricted` to build and audit it separately.
 
+The [extended declarations](restricted-sequences/Proofs/ExtendedRestrictedSequences.lean) give tight bounds using the size of the union of the initial root-to-request paths. They cover partial and locally oriented preorders for both algorithms, contiguous windows of such preorders for Greedy, postorders for Splay, and sparse splits for Splay. Both algorithms also allow nondeleting endpoint reads among deque updates. For modified Splay splits on natural-number labels, a separate bound charges an additive unit for each nonterminal single rotation chosen in place of the ordinary two-frame step. [Definitions, proofs, and cost conventions](restricted-sequences/README.md)
+
 ## Verification and repository boundaries
 
 Use the pinned root [Lake configuration](lakefile.toml), [manifest](lake-manifest.json), and [toolchain](lean-toolchain). Several required sources retain research-directory paths under `interface/`, `splay/research/`, and `greedy/`; they are ordinary registered Lean modules, not optional data files.

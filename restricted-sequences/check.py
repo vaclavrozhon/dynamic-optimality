@@ -15,7 +15,7 @@ def main():
     env = os.environ.copy()
     env.setdefault("LEAN_NUM_THREADS", "2")
     subprocess.run(
-        ["lake", "build", "+RestrictedSequences:olean"],
+        ["lake", "build", "+ExtendedRestrictedSequences:olean"],
         cwd=package, env=env, check=True,
     )
 
@@ -28,7 +28,7 @@ def main():
     helper = (package.parent / "tools/lean_audit/Audit.lean").read_text()
     driver = work / "Audit.lean"
     driver.write_text(
-        "import RestrictedSequences\n" + helper
+        "import ExtendedRestrictedSequences\n" + helper
         + "\nset_option maxHeartbeats 0\n"
         + "run_cmd do\n  Lean.Elab.Command.liftCoreM <| LeanAudit.auditRegistered "
         + json.dumps(str(manifest)) + "\n"

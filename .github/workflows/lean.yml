@@ -120,5 +120,5 @@ jobs:
       - name: Download the pinned Mathlib cache
         run: lake exe cache get Mathlib
 
-      - name: Build the six endpoints and audit their local proof declarations
+      - name: Build the restricted-sequence theorems and audit their proof declarations
         run: python3 check.py
