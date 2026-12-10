@@ -45,7 +45,7 @@ jobs:
 
       - name: Audit the public and private Lean declarations
         id: audit
-        run: flock /tmp/dynamic-optimality-lean-build.lock make audit 2>&1 | tee build/ci/logs/audit.log
+        run: flock /tmp/dynamic-optimality-lean-build.lock make audit-root 2>&1 | tee build/ci/logs/audit.log
 
       - name: Package the standalone dependency graph
         id: graph
@@ -97,3 +97,28 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           path: build/ci/cache/
+
+  restricted_sequences:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: "2"
+      PYTHONUNBUFFERED: "1"
+    defaults:
+      run:
+        shell: bash
+        working-directory: restricted-sequences
+    steps:
+      - name: Check out the proof sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the restricted-sequence Lean toolchain
+        run: bash ../tools/ci/install_lean.sh
+
+      - name: Download the pinned Mathlib cache
+        run: lake exe cache get Mathlib
+
+      - name: Build the six endpoints and audit their local proof declarations
+        run: python3 check.py

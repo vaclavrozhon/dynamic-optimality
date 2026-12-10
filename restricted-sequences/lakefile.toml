@@ -1,0 +1,13 @@
+name = "restricted-sequences"
+version = "0.1.0"
+defaultTargets = ["RestrictedSequences"]
+
+[[require]]
+name = "splay-deque-challenge"
+git = "https://github.com/sorrachai/SplayTree-Deque-Ordinal-Inverse-Ackermann-Bound.git"
+rev = "2b2f0717970247de244c28256b667bbf050c8fed"
+
+[[lean_lib]]
+name = "RestrictedSequences"
+srcDir = "Proofs"
+roots = ["Audits", "Geometry", "Ghosts", "Heights", "Reduction", "Splay", "SplayLaminar", "SplaySplit", "SplayTraversal", "TraversalDS", "TraversalOrdinal", "TraversalPublic", "RestrictedSequences"]

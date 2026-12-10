@@ -132,6 +132,10 @@ The robust rectangle counter is the existing `ChaCha.Paper20261030.Rectangles.ro
 
 [LogHeightNormalForm](splay/formalization/Splay/Accounting/LogHeightNormalForm.lean) constructs a physical comparison trace from the attained shared offline optimum. `exists_structuralLogHeightComparisonTrace` gives cost at most `400000000*(OPT+n)`, height at most `30025000*(ceil(log_2(n+1))+1)` at every intermediate state, rotation depth at most one, and minor ribs of length at most 20. A minor rib starts with one edge and then repeatedly takes the opposite direction down to the adjacent null position. The theorem includes every intermediate rotation, and `additiveStructuralHypothesis` discharges the existing structural hypothesis with uniform constants. Weighted Chocolate stacks and the existing rib simulation provide the actual construction.
 
+## Deques, preorder traversals, and splits
+
+The [restricted-sequence package](restricted-sequences/README.md) exports six linear bounds for ordinary Splay and geometric Greedy on prescribed initial trees. The [entry point](restricted-sequences/Proofs/RestrictedSequences.lean) lists their exact declarations. These theorems use the original indexed deque operations, the geometric row definition, and the two surviving split components. The estimates charge absolute cost as a function of the input size. This package pins the Lean 4.35.0 dependencies of the imported Splay definitions. Use `make audit-restricted` to build and audit it separately.
+
 ## Verification and repository boundaries
 
 Use the pinned root [Lake configuration](lakefile.toml), [manifest](lake-manifest.json), and [toolchain](lean-toolchain). Several required sources retain research-directory paths under `interface/`, `splay/research/`, and `greedy/`; they are ordinary registered Lean modules, not optional data files.

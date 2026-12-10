@@ -69,6 +69,10 @@ Here `!` denotes factorial. The extra factor therefore depends only on an iterat
 
 The geometric reference initialization is fixed before all request sequences. The [Greedy proof map](greedy/formalization/README.txt) describes the competitive analysis. The related paper of [Guo et al.](#greedy2026) proves `2^{O(√(log log n))}` competitiveness; the stronger `O(log log n)` theorem stated here is a repository result.
 
+### Linear bounds for deque, traversal, and split sequences
+
+From any prescribed initial tree on `n` keys, ordinary Splay and geometric Greedy each serve `m` legal deque operations in `O(n + m)`, search the preorder of any other BST on the same keys in `O(n)`, and execute any sequence of destructive splits in `O(n)`. A split keeps both children and can continue in either surviving component. The Splay estimates charge actual rotations, with a unit per request for traversal and split. Greedy counts all geometrically touched key–time points. [Six Lean statements and proof sources](restricted-sequences/README.md)
+
 ### Cha-Cha
 
 The source is [Čech et al., *Dynamic Optimality to within O(log log log n)*](#chacha2026). The algorithm is called **Cha-Cha**; its Lean namespace is `ChaCha`.
@@ -210,7 +214,7 @@ lake exe cache get
 make audit
 ```
 
-The [Lean toolchain](lean-toolchain) and [dependency manifest](lake-manifest.json) are pinned. The first dependency and cache retrieval requires network access. The full build can require substantial memory; run builds and audits one at a time.
+The root [Lean toolchain](lean-toolchain) and [dependency manifest](lake-manifest.json) are pinned. The six restricted-sequence proofs use their own [pinned toolchain and build instructions](restricted-sequences/README.md#reproduce-the-checks). The first dependency and cache retrieval requires network access. The full build can require substantial memory; run builds and audits one at a time.
 
 `make audit` builds **every registered Lean module** and checks the logical dependencies of **every local declaration**, including private and generated declarations. It also checks the public endpoints in [AuditAll.lean](AuditAll.lean) and [AuditDynamicOptimality.lean](AuditDynamicOptimality.lean). The only accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`; proof gaps such as `sorry` fail the audit. The [audit runner](tools/audit.py) checks module coverage as part of the process.
 

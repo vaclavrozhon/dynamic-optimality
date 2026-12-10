@@ -1,12 +1,18 @@
-.PHONY: lean audit guide graph
+.PHONY: lean audit audit-root audit-restricted guide graph
 
 lean:
 	lake build
 
 # The runner builds every registered module and audits their declarations once.
 # It does not acquire a lock; callers can use the usual external flock command.
-audit:
+audit: audit-root
+	$(MAKE) audit-restricted
+
+audit-root:
 	python3 tools/audit.py
+
+audit-restricted:
+	cd restricted-sequences && python3 check.py
 
 guide:
 	cd docs/chacha-proof-guide && pdflatex -interaction=nonstopmode -halt-on-error guide.tex
