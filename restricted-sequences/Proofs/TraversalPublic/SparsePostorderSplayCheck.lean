@@ -5,7 +5,8 @@ import SplayTraversal.PostorderSparseLinear
 
 namespace TraversalReview
 open BinaryTree SplayTree SplayPath SplayOrdinary SplayTraversal.Public SplayTraversal.Physical
-open SplayTraversal.Sparse (footprint visited_map footprint_le_visits) Finset
+open SplayTraversal.Sparse (footprint visited_map footprint_le_visits)
+open Finset
 noncomputable section
 
 private theorem sparse_postorder_map {α β : Type} (Q:BinaryTree α) (f:α→β) :
